@@ -1,0 +1,17 @@
+# Aquí definimos qué puede pedir el cliente (Frontend)
+
+type Query {
+    # Devuelve una lista de todas las películas
+    allMovies: [Movie]
+    # Busca una peli por título
+    movieByTitle(title: String): Movie
+}
+
+# Definimos cómo es una "Película" en nuestro sistema
+type Movie {
+    id: ID
+    title: String
+    genre: String
+    director: String
+    releaseYear: Int
+}
