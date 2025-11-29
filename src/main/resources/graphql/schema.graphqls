@@ -1,17 +1,36 @@
-# Aquí definimos qué puede pedir el cliente (Frontend)
-
 type Query {
-    # Devuelve una lista de todas las películas
-    allMovies: [Movie]
-    # Busca una peli por título
+    # El argumento es opcional (no lleva ! al final)
+    allMovies(genre: String): [Movie]
     movieByTitle(title: String): Movie
+    movieById(id: ID!): Movie
 }
 
-# Definimos cómo es una "Película" en nuestro sistema
+# Definimos las operaciones de escritura
+type Mutation {
+    addReview(username: String, comment: String, rating: Int, movieId: ID): Review
+}
+
 type Movie {
     id: ID
     title: String
     genre: String
     director: String
     releaseYear: Int
+    actors: [Actor]
+    # Nuevo campo: Reviews
+    reviews: [Review]
+}
+
+type Actor {
+    id: ID
+    name: String
+    age: Int
+}
+
+# Nuevo Tipo
+type Review {
+    id: ID
+    username: String
+    comment: String
+    rating: Int
 }
